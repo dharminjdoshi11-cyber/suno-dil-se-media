@@ -1,0 +1,16 @@
+{
+ "date": "1 જાન્યુઆરી 2027, શુક્રવાર",
+ "slides": [
+  {
+   "tag": "તાજા સમાચાર",
+   "headline": "રેશન દુકાનદારોની આજથી <b>અચોક્કસ મુદતની હડતાળ</b>",
+   "bullets": [
+    "રાજ્યની 17,000થી વધુ દુકાનોમાં અનાજ વિતરણને અસર",
+    "સુરેન્દ્રનગર જિલ્લાના 500થી વધુ દુકાનદારોએ પણ વિતરણ બંધ કરવાની ચીમકી આપી હતી",
+    "કમિશન વધારાની માંગ, CBDC સિસ્ટમનો વિરોધ"
+   ],
+   "source": "સંદેશ, દેશગુજરાત",
+   "art": "<rect x=210 y=110 width=660 height=450 fill=\"#E9EDF5\"/><rect x=\"230\" y=\"268\" width=\"620\" height=\"24\" fill=\"#A3B2CA\"/><rect x=\"230\" y=\"296\" width=\"620\" height=\"24\" fill=\"#8FA0BC\"/><rect x=\"230\" y=\"324\" width=\"620\" height=\"24\" fill=\"#A3B2CA\"/><rect x=\"230\" y=\"352\" width=\"620\" height=\"24\" fill=\"#8FA0BC\"/><rect x=\"230\" y=\"380\" width=\"620\" height=\"24\" fill=\"#A3B2CA\"/><rect x=\"230\" y=\"408\" width=\"620\" height=\"24\" fill=\"#8FA0BC\"/><rect x=\"230\" y=\"436\" width=\"620\" height=\"24\" fill=\"#A3B2CA\"/><rect x=\"230\" y=\"464\" width=\"620\" height=\"24\" fill=\"#8FA0BC\"/><rect x=\"230\" y=\"492\" width=\"620\" height=\"24\" fill=\"#A3B2CA\"/><rect x=\"230\" y=\"520\" width=\"620\" height=\"24\" fill=\"#8FA0BC\"/><rect x=230 y=548 width=620 height=12 fill=\"#5E6F8E\"/><path d=\"M190 130h100v110a50 42 0 0 1-100 0z\" fill=\"#D9111F\"/><path d=\"M290 130h100v110a50 42 0 0 1-100 0z\" fill=\"#fff\"/><path d=\"M390 130h100v110a50 42 0 0 1-100 0z\" fill=\"#D9111F\"/><path d=\"M490 130h100v110a50 42 0 0 1-100 0z\" fill=\"#fff\"/><path d=\"M590 130h100v110a50 42 0 0 1-100 0z\" fill=\"#D9111F\"/><path d=\"M690 130h100v110a50 42 0 0 1-100 0z\" fill=\"#fff\"/><path d=\"M790 130h100v110a50 42 0 0 1-100 0z\" fill=\"#D9111F\"/><rect x=190 y=40 width=700 height=92 fill=\"#FFC629\"/><text x=540 y=104 text-anchor=middle font-family=A font-weight=800 font-size=56 fill=\"#0B1B3A\">સસ્તા અનાજની દુકાન</text>\n<path d=\"M440 330L540 290L640 330\" fill=none stroke=\"#0B1B3A\" stroke-width=5 /><rect x=400 y=330 width=280 height=130 rx=10 fill=\"#fff\" stroke=\"#D9111F\" stroke-width=9 /><text x=540 y=424 text-anchor=middle font-family=A font-weight=800 font-size=92 fill=\"#D9111F\">બંધ</text>"
+  }
+ ]
+}
