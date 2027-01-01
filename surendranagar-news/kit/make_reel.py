@@ -1,10 +1,12 @@
 """Animated 1080x1920 news Reel with original music.
-Usage: python3 make_reel.py post.json OUT.mp4   (same JSON as make_post.py; optional "mood":"sober" for deaths or disasters)
+Usage: python3 make_reel.py post.json OUT.mp4   (same JSON as make_post.py; optional "mood":"sober" for deaths or disasters,
+and "music": "news", "desi", "modern" or "breaking"; get the day's track with make_music.pick("YYYY-MM-DD","morning"|"evening"))
 1 to 4 slides. 11 s for one item, 9 s per item for several, plus a 3 s end card. Also writes OUT-cover.jpg and OUT-check.jpg (look at both)."""
 import sys,json,pathlib,subprocess,tempfile
 from playwright.sync_api import sync_playwright
 K=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(K));import make_music
 d=json.load(open(sys.argv[1],encoding='utf-8'));O=pathlib.Path(sys.argv[2]).resolve();S=d['slides'][:4];sober=d.get('mood')=='sober'
+MUSIC='sober' if sober else d.get('music') or 'news'
 D=11 if len(S)==1 else 9;E=D*len(S);T=E+3;FPS=30
 css=''.join(f"@font-face{{font-family:A;font-weight:{w};src:url(file://{K}/fonts/anek-gujarati-{s}-{w}-normal.woff2);unicode-range:{r}}}" for s,r in(('gujarati','U+0A80-0AFF,U+200C-200D,U+25CC'),('latin','U+0000-00FF,U+2000-200B,U+2010-206F,U+20B9')) for w in(500,600,800))
 css+='''*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#0B1B3A;font-family:A;color:#0B1B3A;overflow:hidden;position:relative}
@@ -36,7 +38,7 @@ let w=-110,w2=-110;for(let i=1;i<=n;i++){{const x=(t-(i*D-.35))/.7;if(x>0&&x<1){
 const e=document.getElementById('end'),v=t-E;e.style.display=v>=0?'':'none';if(v>=0){{q('img',e)[0].style.transform=`scale(${{.7+.3*eo(v/.5)}})`;q('p',e)[0].style.transform=`scale(${{eo((v-.4)/.35)+(sober?0:.03*Math.sin(v*9))}})`}}}}</script>'''
 with tempfile.TemporaryDirectory() as tmp:
     tmp=pathlib.Path(tmp);(tmp/'r.html').write_text(html,encoding='utf-8')
-    make_music.make(T,[D*i for i in range(1,len(S))],E,'sober' if sober else 'news',str(tmp/'m.wav'))
+    make_music.make(T,[D*i for i in range(1,len(S))],E,MUSIC,str(tmp/'m.wav'))
     with sync_playwright() as p:
         try:b=p.chromium.launch()
         except Exception:b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
@@ -50,4 +52,4 @@ with tempfile.TemporaryDirectory() as tmp:
             ff.stdin.write(j)
         ff.stdin.close();assert ff.wait()==0
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(O),'-vf',f'fps=12/{T},scale=360:-1,tile=6x2','-frames:v','1',str(O.with_name(O.stem+'-check.jpg'))],check=True)
-print('OK',O,T,'seconds')
+print('OK',O,T,'seconds, music:',MUSIC)
